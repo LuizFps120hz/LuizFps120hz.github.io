@@ -5,7 +5,7 @@ import Window from './Window.astro';
 ---
 
 <Section id="skills" index="02" cmd="ls -la ~/skills" title="Skills & stack" subtitle="Tools I reach for every day — and the ones I'm still leveling up.">
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {
       skills.map((g, i) => (
         <Window title={g.cmd} class={`reveal d-${i + 1}`}>
