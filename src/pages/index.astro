@@ -1,45 +1,126 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Stats from '../components/Stats.astro';
-import About from '../components/About.astro';
-import Skills from '../components/Skills.astro';
-import Projects from '../components/Projects.astro';
-import Experience from '../components/Experience.astro';
-import Shell from '../components/Shell.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import { getProjects } from '../lib/github';
-import { profile, contacts, skills } from '../data/profile';
+import CrystalSvg from '../components/CrystalSvg.astro';
+import { profile, featured, more, stack } from '../data/profile';
 
-const projects = await getProjects();
-const stars = projects.reduce((n, p) => n + (p.stars ?? 0), 0);
-
-// Data the interactive shell needs (serialized as JSON, never executed).
-const shellData = {
-  profile: { name: profile.name, role: profile.role, location: profile.location, tagline: profile.tagline, handle: profile.handle },
-  skills: skills.map((g) => ({ group: g.group, items: g.items.map((i) => i.name) })),
-  projects: projects.map((p) => ({ name: p.name, desc: p.desc, url: p.demo ?? p.repo ?? '' })),
-  socials: contacts.filter((c) => c.icon !== 'mail').map((c) => ({ label: c.label, href: c.href })),
-};
+const words = profile.statement.split(' ');
+const year = new Date().getFullYear();
 ---
 
 <Base>
-  <Nav />
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a href="#top" class="brand">{profile.name}</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#stack">Toolbox</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main id="main">
-    <Hero />
-    <Stats projectCount={projects.length} stars={stars} />
-    <About />
-    <Skills />
-    <Projects projects={projects} />
-    <Experience />
-    <Shell />
-    <Contact />
+    <section id="top" class="hero">
+      <CrystalSvg class="hero-fallback" />
+      <h1>
+        <span class="line"><span>Luiz</span></span>
+        <span class="line"><span>Felipe</span></span>
+      </h1>
+      <div class="sub">
+        <p class="tag">{profile.tagline}</p>
+        <p class="role">{profile.role}, Brazil</p>
+      </div>
+      <a class="cue" href="#about">Scroll</a>
+    </section>
+
+    <section id="about" class="statement">
+      <p class="big">
+        {words.map((w) => <span class="w">{w} </span>)}
+      </p>
+      <p class="now" data-reveal>{profile.now}</p>
+    </section>
+
+    <section id="work" class="work">
+      <div class="reel-pin">
+        <div class="reel">
+          <div class="panel intro">
+            <h2 data-reveal>Selected work</h2>
+            <p class="lede" data-reveal>Two things I built end to end, from the first commit to a release.</p>
+          </div>
+          {
+            featured.map((p) => (
+              <article class="panel">
+                {p.image && (
+                  <figure class="shot">
+                    <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
+                  </figure>
+                )}
+                <div class="copy">
+                  <h3>{p.name}</h3>
+                  <p class="summary">{p.summary}</p>
+                  <p class="body">{p.body}</p>
+                  <dl>
+                    <dt>Built with</dt>
+                    <dd>{p.stack}</dd>
+                    <dt>Status</dt>
+                    <dd>{p.status}</dd>
+                  </dl>
+                  <p class="links">
+                    {p.links.map((l) => (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                      </a>
+                    ))}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="more" data-reveal>
+        <h3>Also on GitHub</h3>
+        <ul>
+          {
+            more.map((m) => (
+              <li>
+                <a href={m.href} target="_blank" rel="noopener noreferrer">
+                  {m.name}
+                </a>
+                <span>{m.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="stack" class="stack">
+      <h2 data-reveal>Toolbox</h2>
+      <dl>
+        {
+          stack.map((s) => (
+            <div class="row" data-reveal>
+              <dt>{s.area}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="contact" class="contact">
+      <p class="ask" data-reveal>Have a role or a project in mind?</p>
+      <a class="huge" href={profile.github} target="_blank" rel="noopener noreferrer" data-reveal>Find me on GitHub</a>
+      <footer>
+        <span>© {year} {profile.name}</span>
+        <span>No cookies, no trackers</span>
+      </footer>
+    </section>
   </main>
-  <Footer />
-  <script type="application/json" id="shell-data" set:html={JSON.stringify(shellData).replace(/</g, '\\u003c')} />
+
   <script>
-    import '../scripts/main';
+    import '../scripts/motion';
   </script>
 </Base>

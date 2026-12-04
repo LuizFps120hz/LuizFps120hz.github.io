@@ -1,13 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
 
 // User site: https://<login>.github.io  ->  repo must be named "<login>.github.io"
 export default defineConfig({
   site: 'https://luizfps120hz.github.io',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
+  vite: { build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 700 } },
   build: { inlineStylesheets: 'never' },
   markdown: { syntaxHighlight: false },
   security: {
