@@ -20,8 +20,8 @@ export const profile = {
  */
 export const contacts = {
   email: '', // public address, e.g. hello@example.com
-  linkedin: '', // full profile URL
-  discord: '', // username
+  linkedin: 'https://www.linkedin.com/in/luizfelipe404/', // full profile URL
+  discord: 'lfps120hz', // username
 };
 
 export type Project = {

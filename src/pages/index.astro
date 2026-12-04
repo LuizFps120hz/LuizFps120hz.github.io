@@ -10,7 +10,7 @@ const primary = contacts.email
   : { label: 'Find me on GitHub', href: profile.github };
 const channels = [
   { label: 'GitHub', value: profile.githubUser, href: profile.github },
-  contacts.linkedin && { label: 'LinkedIn', value: 'Profile', href: contacts.linkedin },
+  contacts.linkedin && { label: 'LinkedIn', value: contacts.linkedin.replace(/\/$/, '').split('/').pop() ?? 'Profile', href: contacts.linkedin },
   contacts.email && { label: 'Email', value: contacts.email, href: `mailto:${contacts.email}` },
 ].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
