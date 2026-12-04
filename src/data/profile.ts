@@ -1,27 +1,27 @@
 /**
- * All site content lives here. Public information only.
+ * Todo o conteúdo do site fica aqui. Só informação pública.
  */
 
 export const profile = {
   name: 'Luiz Felipe',
-  role: 'Software developer',
+  role: 'Desenvolvedor de software',
   githubUser: 'LuizFps120hz',
   github: 'https://github.com/LuizFps120hz',
-  tagline: 'I build software and see it through to release.',
+  tagline: 'Crio software e levo até o lançamento.',
   description:
-    'Software developer and Systems Analysis & Development student in Brazil. Desktop apps in Rust, full-stack web, and a habit of shipping.',
+    'Desenvolvedor de software e estudante de Análise e Desenvolvimento de Sistemas. Apps desktop em Rust, web full-stack e o hábito de colocar as coisas no ar.',
   statement:
-    "I like taking an idea all the way to something people can install. Right now that's a desktop launcher written in Rust, with signed builds for Linux and Windows that update themselves.",
-  now: 'Studying Systems Analysis & Development at Facimp Wyden, and looking for a remote internship or entry-level role.',
+    'Gosto de levar uma ideia até virar algo que as pessoas instalam. Hoje isso é um launcher desktop feito em Rust, com versões assinadas para Linux e Windows que se atualizam sozinhas.',
+  now: 'Estudo Análise e Desenvolvimento de Sistemas na Facimp Wyden e procuro estágio remoto ou uma primeira vaga como desenvolvedor.',
 };
 
 /**
- * Contact channels. Leave a value empty to hide it; GitHub is always shown.
+ * Canais de contato. Deixe vazio para esconder; o GitHub sempre aparece.
  */
 export const contacts = {
-  email: '', // public address, e.g. hello@example.com
-  linkedin: 'https://www.linkedin.com/in/luizfelipe404/', // full profile URL
-  discord: 'lfps120hz', // username
+  email: '', // endereço público, ex.: oi@exemplo.com
+  linkedin: 'https://www.linkedin.com/in/luizfelipe404/', // URL completa do perfil
+  discord: 'lfps120hz', // nome de usuário
 };
 
 export type Project = {
@@ -37,44 +37,44 @@ export type Project = {
 export const featured: Project[] = [
   {
     name: 'Ametista',
-    summary: 'A Minecraft launcher you install once and stop thinking about.',
-    body: "Sign-in goes through Microsoft's official OAuth flow, modpacks come from a curated catalog, and every release is signed so the app updates itself. I wrote the Rust core, the Tauri desktop app and the release pipeline for Linux and Windows.",
+    summary: 'Um launcher de Minecraft que você instala uma vez e esquece.',
+    body: 'O login passa pelo OAuth oficial da Microsoft, os modpacks vêm de um catálogo curado e cada versão sai assinada, então o app se atualiza sozinho. Escrevi o núcleo em Rust, o app desktop em Tauri e todo o processo de lançamento para Linux e Windows.',
     stack: 'Rust, Tauri 2, JavaScript',
-    status: 'Public beta',
-    image: { src: '/work/ametista.webp', alt: 'Ametista launcher showing a modpack ready to play', width: 959, height: 601 },
+    status: 'Beta público',
+    image: { src: '/work/ametista.webp', alt: 'Launcher Ametista com um modpack pronto para jogar', width: 959, height: 601 },
     links: [
-      { label: 'Download', href: 'https://luizfps120hz.github.io/ametista-launcher/' },
-      { label: 'Source', href: 'https://github.com/LuizFps120hz/ametista-launcher' },
+      { label: 'Baixar', href: 'https://luizfps120hz.github.io/ametista-launcher/' },
+      { label: 'Código', href: 'https://github.com/LuizFps120hz/ametista-launcher' },
     ],
   },
   {
-    name: 'Salon booking',
-    summary: 'Bookings and bookkeeping for a small salon, on the phone.',
-    body: 'A web app that installs on the phone and replaces the paper notebook: the day\'s appointments, payments, expenses, recurring bills with reminders, and a monthly summary. Accounts and data are protected with row-level security.',
+    name: 'Agenda de salão',
+    summary: 'Agenda e finanças de um salão pequeno, direto no celular.',
+    body: 'Um app web que instala no celular e aposenta o caderno: agenda do dia, pagamentos, gastos, contas fixas com lembrete e o resumo do mês. Contas e dados ficam protegidos por regras de acesso no próprio banco.',
     stack: 'Next.js, TypeScript, Supabase, Vercel',
-    status: 'Private',
+    status: 'Privado',
     links: [],
   },
   {
-    name: 'Android app',
-    summary: 'A private mobile app that keeps two phones in sync.',
-    body: 'Shared calendar, lists and notes that update in real time on both devices. It has home-screen widgets, background notifications and its own in-app updater, so a new version installs without a store.',
+    name: 'App Android',
+    summary: 'Um app privado que mantém dois celulares em sincronia.',
+    body: 'Agenda, listas e recados compartilhados que mudam na hora nos dois aparelhos. Tem widgets na tela inicial, notificações em segundo plano e um atualizador próprio, então a versão nova chega sem passar por loja.',
     stack: 'React Native, Expo, TypeScript, Supabase',
-    status: 'Private',
+    status: 'Privado',
     links: [],
   },
 ];
 
 export const more: { name: string; text: string; href: string }[] = [
-  { name: 'ametista-packs', text: 'The versioned modpack catalog the launcher reads from.', href: 'https://github.com/LuizFps120hz/ametista-packs' },
-  { name: 'This site', text: 'Astro, Three.js and GSAP. Strict content security policy, no trackers.', href: 'https://github.com/LuizFps120hz/LuizFps120hz.github.io' },
+  { name: 'ametista-packs', text: 'O catálogo versionado de modpacks que o launcher consulta.', href: 'https://github.com/LuizFps120hz/ametista-packs' },
+  { name: 'Este site', text: 'Astro, Three.js e GSAP. Política de segurança de conteúdo rígida e nenhum rastreador.', href: 'https://github.com/LuizFps120hz/LuizFps120hz.github.io' },
 ];
 
 export const stack: { area: string; items: string }[] = [
-  { area: 'Languages', items: 'TypeScript, Python, Rust' },
+  { area: 'Linguagens', items: 'TypeScript, Python, Rust' },
   { area: 'Web', items: 'React, Next.js, Astro, Tailwind' },
-  { area: 'Server', items: 'Node.js, FastAPI, PostgreSQL, Supabase' },
-  { area: 'Desktop', items: 'Tauri, OAuth, signed auto-updates' },
-  { area: 'Shipping', items: 'Debian, Docker, GitHub Actions, Vercel' },
+  { area: 'Servidor', items: 'Node.js, FastAPI, PostgreSQL, Supabase' },
+  { area: 'Desktop', items: 'Tauri, OAuth, atualização automática assinada' },
+  { area: 'Infra e deploy', items: 'Debian, Docker, GitHub Actions, Vercel' },
   { area: '3D', items: 'Blender, Three.js' },
 ];

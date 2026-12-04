@@ -6,11 +6,13 @@ import { profile, featured, more, stack, contacts } from '../data/profile';
 const words = profile.statement.split(' ');
 const year = new Date().getFullYear();
 const primary = contacts.email
-  ? { label: 'Say hello', href: `mailto:${contacts.email}` }
-  : { label: 'Find me on GitHub', href: profile.github };
+  ? { label: 'Diga olá', href: `mailto:${contacts.email}` }
+  : contacts.linkedin
+    ? { label: 'Vamos conversar', href: contacts.linkedin }
+    : { label: 'Me ache no GitHub', href: profile.github };
 const channels = [
   { label: 'GitHub', value: profile.githubUser, href: profile.github },
-  contacts.linkedin && { label: 'LinkedIn', value: contacts.linkedin.replace(/\/$/, '').split('/').pop() ?? 'Profile', href: contacts.linkedin },
+  contacts.linkedin && { label: 'LinkedIn', value: contacts.linkedin.replace(/\/$/, '').split('/').pop() ?? 'Perfil', href: contacts.linkedin },
   contacts.email && { label: 'Email', value: contacts.email, href: `mailto:${contacts.email}` },
 ].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
@@ -20,10 +22,10 @@ const channels = [
 
   <header class="bar">
     <a href="#top" class="brand">{profile.name}</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#stack">Toolbox</a>
-      <a href="#contact">Contact</a>
+    <nav aria-label="Seções">
+      <a href="#work">Projetos</a>
+      <a href="#stack">Ferramentas</a>
+      <a href="#contact">Contato</a>
     </nav>
   </header>
 
@@ -36,9 +38,9 @@ const channels = [
       </h1>
       <div class="sub">
         <p class="tag">{profile.tagline}</p>
-        <p class="role">{profile.role}, Brazil</p>
+        <p class="role">{profile.role}, Brasil</p>
       </div>
-      <a class="cue" href="#about">Scroll</a>
+      <a class="cue" href="#about">Role</a>
     </section>
 
     <section id="about" class="statement">
@@ -52,8 +54,8 @@ const channels = [
       <div class="reel-pin">
         <div class="reel">
           <div class="panel intro">
-            <h2 data-reveal>Selected work</h2>
-            <p class="lede" data-reveal>Things I built end to end, from the first commit to the people using them.</p>
+            <h2 data-reveal>Projetos</h2>
+            <p class="lede" data-reveal>Coisas que construí de ponta a ponta, do primeiro commit até alguém usando de verdade.</p>
           </div>
           {
             featured.map((p) => (
@@ -68,9 +70,9 @@ const channels = [
                   <p class="summary">{p.summary}</p>
                   <p class="body">{p.body}</p>
                   <dl>
-                    <dt>Built with</dt>
+                    <dt>Feito com</dt>
                     <dd>{p.stack}</dd>
-                    <dt>Status</dt>
+                    <dt>Situação</dt>
                     <dd>{p.status}</dd>
                   </dl>
                   {p.links.length > 0 && (
@@ -90,7 +92,7 @@ const channels = [
       </div>
 
       <div class="more" data-reveal>
-        <h3>Also on GitHub</h3>
+        <h3>Também no GitHub</h3>
         <ul>
           {
             more.map((m) => (
@@ -107,7 +109,7 @@ const channels = [
     </section>
 
     <section id="stack" class="stack">
-      <h2 data-reveal>Toolbox</h2>
+      <h2 data-reveal>Ferramentas</h2>
       <dl>
         {
           stack.map((s) => (
@@ -121,7 +123,7 @@ const channels = [
     </section>
 
     <section id="contact" class="contact">
-      <p class="ask" data-reveal>Have a role or a project in mind?</p>
+      <p class="ask" data-reveal>Tem uma vaga ou um projeto em mente?</p>
       <a class="huge" href={primary.href} target={primary.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" data-reveal>{primary.label}</a>
       <ul class="channels" data-reveal>
         {
@@ -137,7 +139,7 @@ const channels = [
             <li>
               <span class="k">Discord</span>
               <button type="button" class="copy" data-copy={contacts.discord}>
-                {contacts.discord} <span class="hint">copy</span>
+                {contacts.discord} <span class="hint">copiar</span>
               </button>
             </li>
           )
@@ -145,7 +147,7 @@ const channels = [
       </ul>
       <footer>
         <span>© {year} {profile.name}</span>
-        <span>No cookies, no trackers</span>
+        <span>Sem cookies, sem rastreadores</span>
       </footer>
     </section>
   </main>

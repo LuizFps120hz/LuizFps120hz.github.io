@@ -24,11 +24,11 @@ document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) 
     const label = btn.querySelector<HTMLElement>('.hint');
     try {
       await navigator.clipboard.writeText(value);
-      if (label) label.textContent = 'copied';
+      if (label) label.textContent = 'copiado';
     } catch {
       if (label) label.textContent = value;
     }
-    if (label) window.setTimeout(() => (label.textContent = 'copy'), 1600);
+    if (label) window.setTimeout(() => (label.textContent = 'copiar'), 1600);
   }),
 );
 
@@ -136,8 +136,8 @@ function buildScenes(state: SceneState) {
     : {
         about: { x: 0, y: 0.2, scale: 0.7, rx: 0.1, morph: 1, spin: 1, alpha: 0.35 },
         work: { x: 0, y: -0.4, scale: 1.1, rx: 1.28, morph: 2, spin: 0.5, alpha: 0.45 },
-        stack: { x: 0.18, y: 0.3, scale: 0.5, rx: 0, morph: 3, spin: 0, alpha: 0.3 },
-        contact: { x: 0, y: 0.33, scale: 0.55, rx: 0, morph: 4, spin: 0, alpha: 0.8 },
+        stack: { x: 0.24, y: 0.37, scale: 0.4, rx: 0, morph: 3, spin: 0, alpha: 0.35 },
+        contact: { x: 0, y: 0.37, scale: 0.45, rx: 0, morph: 4, spin: 0, alpha: 0.8 },
       };
   if (!wide) Object.assign(state, { x: 0, y: 0.19, scale: 0.8 });
   const initial = { ...state };
