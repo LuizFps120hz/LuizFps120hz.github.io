@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { createState, type CrystalState } from './state';
+import { createState, type SceneState } from './state';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +16,21 @@ function hasWebGL() {
     return false;
   }
 }
+
+// copy-to-clipboard buttons (Discord handle); works with or without motion
+document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) =>
+  btn.addEventListener('click', async () => {
+    const value = btn.dataset.copy ?? '';
+    const label = btn.querySelector<HTMLElement>('.hint');
+    try {
+      await navigator.clipboard.writeText(value);
+      if (label) label.textContent = 'copied';
+    } catch {
+      if (label) label.textContent = value;
+    }
+    if (label) window.setTimeout(() => (label.textContent = 'copy'), 1600);
+  }),
+);
 
 if (reduce) {
   root.classList.add('static');
@@ -90,14 +105,14 @@ function start() {
     );
   });
 
-  // ---- 3D crystal, loaded after first paint ----
+  // ---- 3D particles, loaded after first paint ----
   if (hasWebGL()) {
     const canvas = document.querySelector<HTMLCanvasElement>('#gl');
     if (canvas) {
       const state = createState();
       const go = () =>
-        import('./crystal').then(({ initCrystal }) => {
-          initCrystal(canvas, state);
+        import('./particles').then(async ({ initParticles }) => {
+          await initParticles(canvas, state);
           root.classList.add('gl');
           gsap.fromTo(canvas, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power2.out' });
           buildScenes(state);
@@ -108,23 +123,23 @@ function start() {
   }
 }
 
-/** Crystal poses, one per section. The timeline time is measured in scrolled pixels. */
-function buildScenes(state: CrystalState) {
+/** One pose per section. The timeline time is measured in scrolled pixels. */
+function buildScenes(state: SceneState) {
   const wide = window.matchMedia('(min-width: 900px)').matches;
-  const poses: Record<string, Partial<CrystalState>> = wide
+  const poses: Record<string, Partial<SceneState>> = wide
     ? {
-        about: { x: -0.27, y: 0, scale: 0.78, rx: 0.35, ry: Math.PI, explode: 0, wire: 0.7, solid: 0.9, dust: 0.35 },
-        work: { x: 0.05, y: 0.02, scale: 1.35, rx: 0.2, ry: Math.PI * 1.6, explode: 1, wire: 0.18, solid: 0.2, dust: 0.8 },
-        stack: { x: 0.28, y: 0, scale: 0.9, rx: -0.2, ry: Math.PI * 2.4, explode: 0, wire: 1, solid: 0.12, dust: 0.4 },
-        contact: { x: 0.27, y: 0.12, scale: 0.8, rx: 0, ry: Math.PI * 3, explode: 0, wire: 0.3, solid: 1, dust: 0.7 },
+        about: { x: -0.26, y: -0.02, scale: 0.9, rx: 0.1, ry: 0, morph: 1, spin: 1, alpha: 0.85 },
+        work: { x: 0, y: -0.42, scale: 1.25, rx: 1.28, ry: 0, morph: 2, spin: 0.5, alpha: 0.7 },
+        stack: { x: -0.3, y: -0.14, scale: 0.6, rx: 0, ry: 0, morph: 3, spin: 0, alpha: 0.55 },
+        contact: { x: 0.28, y: 0.2, scale: 0.72, rx: 0, ry: 0, morph: 4, spin: 0, alpha: 1 },
       }
     : {
-        about: { x: 0, y: 0.18, scale: 0.6, ry: Math.PI, wire: 0.6, solid: 0.35, dust: 0.3 },
-        work: { x: 0, y: 0, scale: 1.1, ry: Math.PI * 1.6, explode: 1, wire: 0.15, solid: 0.12, dust: 0.6 },
-        stack: { x: 0, y: 0.2, scale: 0.7, ry: Math.PI * 2.4, explode: 0, wire: 0.8, solid: 0.1, dust: 0.3 },
-        contact: { x: 0, y: 0.12, scale: 0.9, ry: Math.PI * 3, explode: 0, wire: 0.3, solid: 0.9, dust: 0.6 },
+        about: { x: 0, y: 0.2, scale: 0.7, rx: 0.1, morph: 1, spin: 1, alpha: 0.35 },
+        work: { x: 0, y: -0.4, scale: 1.1, rx: 1.28, morph: 2, spin: 0.5, alpha: 0.45 },
+        stack: { x: 0.18, y: 0.3, scale: 0.5, rx: 0, morph: 3, spin: 0, alpha: 0.3 },
+        contact: { x: 0, y: 0.18, scale: 0.75, rx: 0, morph: 4, spin: 0, alpha: 0.8 },
       };
-  if (!wide) Object.assign(state, { x: 0, y: 0.16, scale: 0.85, solid: 0.55 });
+  if (!wide) Object.assign(state, { x: 0, y: 0.19, scale: 0.8 });
   const initial = { ...state };
 
   let tl: gsap.core.Timeline | null = null;

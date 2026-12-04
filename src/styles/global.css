@@ -181,23 +181,22 @@ main,
   margin-top: 12px;
   background: linear-gradient(var(--muted), transparent);
 }
-.crystal-svg line {
-  stroke-linecap: round;
+.orb-svg .f {
+  fill: var(--ink);
 }
-.crystal-svg .f {
-  stroke: var(--ink);
-  stroke-width: 1.2;
+.orb-svg .m {
+  fill: var(--amethyst);
+  opacity: 0.75;
 }
-.crystal-svg .b {
-  stroke: var(--amethyst);
-  stroke-width: 0.9;
-  opacity: 0.5;
+.orb-svg .b {
+  fill: var(--deep);
+  opacity: 0.6;
 }
 .hero-fallback {
   position: absolute;
   right: 14vw;
   top: max(90px, 12vh);
-  height: min(52vh, 480px);
+  height: min(56vh, 520px);
   width: auto;
 }
 .gl .hero-fallback {
@@ -374,6 +373,23 @@ h2 {
     grid-template-columns: 1.35fr 1fr;
     align-items: center;
   }
+  .motion .panel.text-only,
+  .panel.text-only {
+    grid-template-columns: 1fr;
+  }
+  .motion .panel.text-only {
+    width: 44vw;
+  }
+}
+.text-only .copy h3 {
+  font-size: clamp(44px, 5.4vw, 92px);
+}
+.text-only .copy .summary {
+  max-width: 22ch;
+}
+.text-only .copy {
+  padding-left: clamp(0px, 2.4vw, 40px);
+  border-left: 1px solid var(--line);
 }
 
 /* ───── toolbox ───── */
@@ -427,6 +443,46 @@ h2 {
 .huge:hover {
   background-size: 0 3px;
 }
+.channels {
+  list-style: none;
+  margin-top: 6vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 32px;
+  max-width: 980px;
+}
+.channels li {
+  display: grid;
+  gap: 6px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.channels .k {
+  color: var(--dim);
+  font-size: 14px;
+}
+.channels a,
+.copy {
+  justify-self: start;
+  font: inherit;
+  color: var(--ink);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  border: 0;
+  padding: 0 0 2px;
+  cursor: pointer;
+  transition: background-size 0.35s ease;
+}
+.channels a:hover,
+.copy:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+.copy .hint {
+  color: var(--dim);
+  font-size: 0.75em;
+  margin-left: 6px;
+}
 .contact footer {
   margin-top: 14vh;
   display: flex;
@@ -449,7 +505,7 @@ h2 {
     right: 50%;
     transform: translateX(50%);
     top: 12vh;
-    height: min(38vh, 300px);
+    height: min(40vh, 320px);
   }
   .sub {
     flex-direction: column;

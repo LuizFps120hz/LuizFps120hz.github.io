@@ -15,6 +15,15 @@ export const profile = {
   now: 'Studying Systems Analysis & Development at Facimp Wyden, and looking for a remote internship or entry-level role.',
 };
 
+/**
+ * Contact channels. Leave a value empty to hide it; GitHub is always shown.
+ */
+export const contacts = {
+  email: '', // public address, e.g. hello@example.com
+  linkedin: '', // full profile URL
+  discord: '', // username
+};
+
 export type Project = {
   name: string;
   summary: string;
@@ -39,13 +48,20 @@ export const featured: Project[] = [
     ],
   },
   {
-    name: 'Wynnbuilder',
-    summary: 'Finds the best gear for a Wynncraft build.',
-    body: 'Pick a class, a level and the items you want to keep. The optimizer searches thousands of combinations, checks skill-point requirements and equip order, and ranks what is left. All of it runs in the browser.',
-    stack: 'JavaScript, no framework',
-    status: 'Open source',
-    image: { src: '/work/wynnbuilder.webp', alt: 'Wynnbuilder form for choosing class and gear', width: 1280, height: 800 },
-    links: [{ label: 'Source', href: 'https://github.com/LuizFps120hz/wynnbuilder' }],
+    name: 'Salon booking',
+    summary: 'Bookings and bookkeeping for a small salon, on the phone.',
+    body: 'A web app that installs on the phone and replaces the paper notebook: the day\'s appointments, payments, expenses, recurring bills with reminders, and a monthly summary. Accounts and data are protected with row-level security.',
+    stack: 'Next.js, TypeScript, Supabase, Vercel',
+    status: 'Private',
+    links: [],
+  },
+  {
+    name: 'Android app',
+    summary: 'A private mobile app that keeps two phones in sync.',
+    body: 'Shared calendar, lists and notes that update in real time on both devices. It has home-screen widgets, background notifications and its own in-app updater, so a new version installs without a store.',
+    stack: 'React Native, Expo, TypeScript, Supabase',
+    status: 'Private',
+    links: [],
   },
 ];
 

@@ -1,10 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import CrystalSvg from '../components/CrystalSvg.astro';
-import { profile, featured, more, stack } from '../data/profile';
+import OrbSvg from '../components/OrbSvg.astro';
+import { profile, featured, more, stack, contacts } from '../data/profile';
 
 const words = profile.statement.split(' ');
 const year = new Date().getFullYear();
+const primary = contacts.email
+  ? { label: 'Say hello', href: `mailto:${contacts.email}` }
+  : { label: 'Find me on GitHub', href: profile.github };
+const channels = [
+  { label: 'GitHub', value: profile.githubUser, href: profile.github },
+  contacts.linkedin && { label: 'LinkedIn', value: 'Profile', href: contacts.linkedin },
+  contacts.email && { label: 'Email', value: contacts.email, href: `mailto:${contacts.email}` },
+].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
 
 <Base>
@@ -21,7 +29,7 @@ const year = new Date().getFullYear();
 
   <main id="main">
     <section id="top" class="hero">
-      <CrystalSvg class="hero-fallback" />
+      <OrbSvg class="hero-fallback" />
       <h1>
         <span class="line"><span>Luiz</span></span>
         <span class="line"><span>Felipe</span></span>
@@ -45,11 +53,11 @@ const year = new Date().getFullYear();
         <div class="reel">
           <div class="panel intro">
             <h2 data-reveal>Selected work</h2>
-            <p class="lede" data-reveal>Two things I built end to end, from the first commit to a release.</p>
+            <p class="lede" data-reveal>Things I built end to end, from the first commit to the people using them.</p>
           </div>
           {
             featured.map((p) => (
-              <article class="panel">
+              <article class:list={['panel', !p.image && 'text-only']}>
                 {p.image && (
                   <figure class="shot">
                     <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
@@ -65,6 +73,7 @@ const year = new Date().getFullYear();
                     <dt>Status</dt>
                     <dd>{p.status}</dd>
                   </dl>
+                  {p.links.length > 0 && (
                   <p class="links">
                     {p.links.map((l) => (
                       <a href={l.href} target="_blank" rel="noopener noreferrer">
@@ -72,6 +81,7 @@ const year = new Date().getFullYear();
                       </a>
                     ))}
                   </p>
+                  )}
                 </div>
               </article>
             ))
@@ -112,7 +122,27 @@ const year = new Date().getFullYear();
 
     <section id="contact" class="contact">
       <p class="ask" data-reveal>Have a role or a project in mind?</p>
-      <a class="huge" href={profile.github} target="_blank" rel="noopener noreferrer" data-reveal>Find me on GitHub</a>
+      <a class="huge" href={primary.href} target={primary.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" data-reveal>{primary.label}</a>
+      <ul class="channels" data-reveal>
+        {
+          channels.map((c) => (
+            <li>
+              <span class="k">{c.label}</span>
+              <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{c.value}</a>
+            </li>
+          ))
+        }
+        {
+          contacts.discord && (
+            <li>
+              <span class="k">Discord</span>
+              <button type="button" class="copy" data-copy={contacts.discord}>
+                {contacts.discord} <span class="hint">copy</span>
+              </button>
+            </li>
+          )
+        }
+      </ul>
       <footer>
         <span>© {year} {profile.name}</span>
         <span>No cookies, no trackers</span>
